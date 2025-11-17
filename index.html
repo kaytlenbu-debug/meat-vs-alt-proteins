@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Protein Choices for the Future</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --green:#2b7a4b;
+      --light:#f5f7f5;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--light);
+      color:#222;
+    }
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#ffffffee;
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #ddd;
+    }
+    .nav{
+      max-width:1000px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 16px;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .nav-title{
+      font-weight:700;
+      color:var(--green);
+      font-size:16px;
+    }
+    .nav-buttons button{
+      border:none;
+      background:var(--green);
+      color:white;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      cursor:pointer;
+      margin:2px;
+    }
+    main{
+      max-width:1000px;
+      margin:0 auto;
+      padding:16px;
+    }
+    section{
+      background:var(--card);
+      margin:16px 0;
+      padding:20px 18px 24px;
+      border-radius:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04);
+    }
+    h1,h2{
+      margin-top:0;
+      color:var(--green);
+    }
+    h1{font-size:24px;}
+    h2{font-size:20px;}
+    p{line-height:1.5; font-size:14px;}
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:12px 0;
+    }
+    .pill{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#e4f2e9;
+      font-size:13px;
+    }
+    .btn{
+      display:inline-block;
+      border:none;
+      background:var(--green);
+      color:white;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      cursor:pointer;
+      margin:4px 4px 4px 0;
+    }
+    .btn.secondary{
+      background:#e1e6ff;
+      color:#253;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+      margin-top:10px;
+    }
+    .card{
+      background:#f9fafb;
+      border-radius:12px;
+      padding:12px 12px 14px;
+      border:1px solid #e2e8f0;
+      font-size:13px;
+    }
+    .card h3{
+      margin:0 0 6px;
+      font-size:14px;
+      color:#1f2933;
+    }
+    .tag{
+      display:inline-block;
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      padding:3px 6px;
+      border-radius:999px;
+      background:#edf2ff;
+      color:#3949ab;
+      margin-bottom:4px;
+    }
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:8px;
+    }
+    .chip{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#e8f5e9;
+    }
+    .popup{
+      display:none;
+      margin-top:10px;
+      padding:10px;
+      border-radius:10px;
+      background:#f1f5f9;
+      font-size:13px;
+      border:1px dashed #cbd5e1;
+    }
+    .slider-row{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .compare-card{
+      border-radius:12px;
+      padding:10px 12px;
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      font-size:13px;
+    }
+    .compare-card.alt{
+      background:#ecfdf3;
+      border-color:#bbf7d0;
+    }
+    .compare-title{
+      font-weight:600;
+      margin-bottom:4px;
+    }
+    .badge{
+      display:inline-block;
+      font-size:11px;
+      padding:3px 6px;
+      border-radius:6px;
+      background:#fee2e2;
+      color:#b91c1c;
+      margin-left:4px;
+    }
+    .badge.good{
+      background:#dcfce7;
+      color:#166534;
+    }
+    .chart-wrapper{
+      margin-top:16px;
+      text-align:center;
+    }
+    .chart-wrapper img{
+      max-width:100%;
+      border-radius:12px;
+      border:1px solid #e5e7eb;
+      background:white;
+    }
+    .chart-caption{
+      font-size:12px;
+      color:#4b5563;
+      margin-top:4px;
+    }
+    .plate-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:8px;
+      margin:12px 0;
+    }
+    .plate-col{
+      padding:10px;
+      border-radius:12px;
+      background:#f9fafb;
+      border:1px solid #e2e8f0;
+      font-size:13px;
+    }
+    .plate-col h3{
+      margin:0 0 6px;
+      font-size:14px;
+    }
+    .plate-col label{
+      display:block;
+      margin:4px 0;
+      font-size:13px;
+    }
+    #plate-output{
+      margin-top:10px;
+      font-size:13px;
+      padding:10px;
+      border-radius:10px;
+      background:#eef2ff;
+    }
+    .key-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    .key-card{
+      border-radius:12px;
+      padding:10px 12px;
+      background:#f9fafb;
+      border:1px solid #e2e8f0;
+      font-size:13px;
+    }
+    .small-label{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      color:#6b7280;
+      margin-bottom:2px;
+    }
+    @media (max-width:600px){
+      h1{font-size:20px;}
+      h2{font-size:18px;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="nav-title">Protein Choices for the Future</div>
+    <div class="nav-buttons">
+      <button onclick="scrollToId('protein')">Protein Basics</button>
+      <button onclick="scrollToId('meat')">Meat</button>
+      <button onclick="scrollToId('alt')">Alternatives</button>
+      <button onclick="scrollToId('env')">Environment</button>
+      <button onclick="scrollToId('plate')">Build a Plate</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <h1>Protein Choices for the Future</h1>
+    <p>
+      This interactive mini-exhibit compares traditional meat proteins and alternative proteins. 
+      It is designed for a non-expert audience and explains the science behind amino acids, protein quality, and sustainability.
+    </p>
+    <div class="pill-row">
+      <div class="pill">ANSC 3352 – Tissue to Table</div>
+      <div class="pill">Alternative proteins vs. Meat proteins</div>
+      <div class="pill">Student digital exhibit</div>
+    </div>
+  </section>
+
+  <section id="protein">
+    <h2>1. What Is Protein?</h2>
+    <p>
+      Proteins are large molecules built from smaller units called amino acids. They support muscle growth, tissue repair, 
+      enzymes, and many other functions in the body. There are 20 amino acids in total and 9 of them are essential, 
+      meaning they must come from the diet.
+    </p>
+    <p>Tap the buttons below to reveal key concepts.</p>
+    <button class="btn secondary" onclick="togglePopup('aa')">Amino acids</button>
+    <button class="btn secondary" onclick="togglePopup('complete')">Complete proteins</button>
+    <button class="btn secondary" onclick="togglePopup('incomplete')">Incomplete proteins</button>
+
+    <div id="aa" class="popup">
+      <strong>Amino acids</strong> are the building blocks of protein. The body can make some of them, 
+      but the 9 essential amino acids must be supplied by food.
+    </div>
+    <div id="complete" class="popup">
+      <strong>Complete proteins</strong> contain all 9 essential amino acids in the right proportions. 
+      Most animal-based proteins fall into this category and some plant proteins, like soy, do as well.
+    </div>
+    <div id="incomplete" class="popup">
+      <strong>Incomplete proteins</strong> are missing one or more essential amino acids. 
+      Many plant proteins are incomplete on their own but can become complete when they are combined, 
+      such as beans with rice.
+    </div>
+
+    <div class="chart-wrapper">
+      <img src="amino_chart.png" alt="Bar chart of amino acid completeness for beef, soy, pea, and rice proteins">
+      <div class="chart-caption">
+        Figure 1. Example comparison of protein quality scores for beef, soy, pea, and rice proteins.
+      </div>
+    </div>
+  </section>
+
+  <section id="meat">
+    <h2>2. Meat Proteins</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="tag">Amino acids &amp; quality</div>
+        <h3>Complete and highly digestible</h3>
+        <p>
+          Beef, chicken, pork, and fish are complete proteins. They provide all 9 essential amino acids 
+          and usually have digestibility values above 90 percent, meaning the body can use most of the protein eaten.
+        </p>
+        <div class="chip-row">
+          <div class="chip">All 9 essential amino acids</div>
+          <div class="chip">&gt; 90% digestibility</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tag">Micronutrients</div>
+        <h3>Nutrients found in meat</h3>
+        <p>
+          Meat naturally contains vitamin B₁₂, heme iron, zinc, and creatine. 
+          These nutrients support oxygen transport, immune function, and energy metabolism. 
+          Many of them are harder to obtain from unfortified plant foods.
+        </p>
+        <div class="chip-row">
+          <div class="chip">Vitamin B₁₂</div>
+          <div class="chip">Heme iron</div>
+          <div class="chip">Zinc</div>
+          <div class="chip">Creatine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alt">
+    <h2>3. Alternative Proteins</h2>
+    <p>
+      Alternative proteins can come from plants, fermentation, or cultured animal cells. 
+      Tap each option below to learn how it compares nutritionally.
+    </p>
+    <button class="btn secondary" onclick="togglePopup('soy')">Soy</button>
+    <button class="btn secondary" onclick="togglePopup('pea')">Pea</button>
+    <button class="btn secondary" onclick="togglePopup('lentil')">Lentil</button>
+    <button class="btn secondary" onclick="togglePopup('rice')">Rice</button>
+    <button class="btn secondary" onclick="togglePopup('ferm')">Fermentation-based</button>
+    <button class="btn secondary" onclick="togglePopup('lab')">Lab-grown meat</button>
+
+    <div id="soy" class="popup">
+      <strong>Soy protein</strong> is a complete plant protein. It is one of the main ingredients used in plant-based meat alternatives.
+    </div>
+    <div id="pea" class="popup">
+      <strong>Pea protein</strong> is high in lysine but lower in some sulfur-containing amino acids. 
+      It is often blended with rice or other proteins to improve overall amino acid balance.
+    </div>
+    <div id="lentil" class="popup">
+      <strong>Lentils</strong> provide protein, fiber, and minerals but are incomplete proteins. 
+      They work best when paired with grain foods like rice or bread.
+    </div>
+    <div id="rice" class="popup">
+      <strong>Rice protein</strong> is easy to digest but lower in lysine. 
+      It is commonly combined with pea protein in commercial products.
+    </div>
+    <div id="ferm" class="popup">
+      <strong>Fermentation-based proteins</strong> use microorganisms to produce high-quality protein. 
+      They can improve texture and flavor in alternative meat products while keeping the ingredient list relatively simple.
+    </div>
+    <div id="lab" class="popup">
+      <strong>Lab-grown or cultured meat</strong> is produced from animal cells instead of from a live animal. 
+      The goal is to match the nutritional profile of meat while reducing some environmental impacts.
+    </div>
+  </section>
+
+  <section id="env">
+    <h2>4. Environmental Impact</h2>
+    <p>
+      Protein sources differ in the amount of land, water, and greenhouse gases required to produce them. 
+      Use the comparison below to see how beef protein and plant-based protein differ.
+    </p>
+    <div class="slider-row">
+      <div class="compare-card">
+        <div class="compare-title">Beef protein <span class="badge">Higher impact</span></div>
+        <ul>
+          <li>~27 kg CO₂-equivalents per kg of beef protein</li>
+          <li>Greater land and water use</li>
+          <li>Methane emissions from cattle</li>
+        </ul>
+      </div>
+      <div class="compare-card alt">
+        <div class="compare-title">Plant proteins <span class="badge good">Lower impact</span></div>
+        <ul>
+          <li>Often ~2–3 kg CO₂-equivalents per kg of protein</li>
+          <li>Lower land and water use</li>
+          <li>No direct methane emissions from livestock</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <img src="emissions_chart.png" alt="Bar chart comparing greenhouse gas emissions of beef protein and plant protein">
+      <div class="chart-caption">
+        Figure 2. Example comparison of estimated greenhouse gas emissions from beef protein versus an average plant protein.
+      </div>
+    </div>
+  </section>
+
+  <section id="plate">
+    <h2>5. Build Your Protein Plate</h2>
+    <p>
+      Check the foods you want on your plate, then choose “Check my plate” to see what kind of protein pattern you created.
+    </p>
+    <div class="plate-grid">
+      <div class="plate-col">
+        <h3>Animal-based options</h3>
+        <label><input type="checkbox" id="f-steak"> Steak (complete protein)</label>
+        <label><input type="checkbox" id="f-chicken"> Chicken breast (complete protein)</label>
+      </div>
+      <div class="plate-col">
+        <h3>Soy-based options</h3>
+        <label><input type="checkbox" id="f-tofu"> Tofu (soy – complete protein)</label>
+        <label><input type="checkbox" id="f-edamame"> Edamame (soy – complete protein)</label>
+      </div>
+      <div class="plate-col">
+        <h3>Plant-based complements</h3>
+        <label><input type="checkbox" id="f-beans"> Black beans (incomplete)</label>
+        <label><input type="checkbox" id="f-lentils"> Lentils (incomplete)</label>
+        <label><input type="checkbox" id="f-rice"> Rice (incomplete)</label>
+      </div>
+    </div>
+    <button class="btn" onclick="evaluatePlate()">Check my plate</button>
+    <div id="plate-output">
+      Select foods and then tap “Check my plate” to see your result.
+    </div>
+  </section>
+
+  <section id="takeaways">
+    <h2>6. Key Takeaways</h2>
+    <div class="key-grid">
+      <div class="key-card">
+        <div class="small-label">Nutrition</div>
+        <strong>Meat proteins</strong>
+        <p>
+          Meat is a complete, highly digestible protein that also supplies vitamin B₁₂, heme iron, zinc, and creatine. 
+          It remains an efficient way to meet amino acid needs.
+        </p>
+      </div>
+      <div class="key-card">
+        <div class="small-label">Sustainability</div>
+        <strong>Alternative proteins</strong>
+        <p>
+          Many alternative proteins require fewer resources and produce lower greenhouse gas emissions than beef. 
+          They can help reduce the environmental footprint of the protein supply.
+        </p>
+      </div>
+      <div class="key-card">
+        <div class="small-label">Future of protein</div>
+        <strong>Hybrid approach</strong>
+        <p>
+          The future of protein is likely a mix of traditional meat and alternative proteins. 
+          Using both can support human nutrition while working toward sustainability goals.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(el){
+      window.scrollTo({top: el.offsetTop-70, behavior:"smooth"});
+    }
+  }
+  function togglePopup(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+  }
+
+  function evaluatePlate(){
+    const steak   = document.getElementById('f-steak').checked;
+    const chicken = document.getElementById('f-chicken').checked;
+    const tofu    = document.getElementById('f-tofu').checked;
+    const edamame = document.getElementById('f-edamame').checked;
+    const beans   = document.getElementById('f-beans').checked;
+    const lentils = document.getElementById('f-lentils').checked;
+    const rice    = document.getElementById('f-rice').checked;
+
+    const anySelected = steak || chicken || tofu || edamame || beans || lentils || rice;
+    const hasComplete = steak || chicken || tofu || edamame;
+    const hasBeans    = beans || lentils;
+    const hasGrain    = rice;
+
+    let msg = "";
+    if(!anySelected){
+      msg = "You have not selected any foods yet. Add items to your plate first.";
+    } else if(hasComplete){
+      msg = "Your plate includes at least one complete protein source (meat or soy). It provides all 9 essential amino acids.";
+    } else if(hasBeans && hasGrain){
+      msg = "Your plate uses complementary plant proteins (for example, beans and rice). Together they can provide a more complete amino acid profile.";
+    } else{
+      msg = "Your plate mainly contains incomplete plant proteins. It supplies some amino acids, but pairing foods or adding a complete protein would improve balance.";
+    }
+    document.getElementById("plate-output").textContent = msg;
+  }
+</script>
+</body>
+</html>
